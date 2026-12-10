@@ -26,3 +26,15 @@ toplam_gelir=0
 for i in range(3):
   toplam_gelir += satis_yap()
   print("Toplam gelir:",toplam_gelir,"TL")
+
+def rapor_olustur():
+  with open("rapor.txt","w",encoding="utf-8") as dosya:
+    dosya.wrtite("MARKET SATIS RAPORU \n")
+
+for urun in urunler:
+  dosya.write(f"{urun[0]}: {urun[2]} adet kaldi \n")
+
+dosya.write(f"Toplam gelir:{toplam_gelir} TL")
+
+print("Rapor oluşturuldu.")
+rapor_oluştur()
